@@ -1,3 +1,5 @@
 # AI Session Share Links
 
 Google AI Studio (Phases 1-8 & Frontend Build): https://ai.studio/apps/2e43c3e6-60e2-4951-a7b7-820f4448e50c
+ChatGPT Session 1: https://chatgpt.com/share/6b1ea370-3d88-83e8-b055-145e6977ee77
+ChatGPT Session 2: https://chatgpt.com/share/6b1ea383-9968-83ec-b59a-36fbb9743145

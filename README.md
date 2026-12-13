@@ -270,11 +270,12 @@ Full verbatim test and build logs are saved in [docs/test-report.txt](docs/test-
 
 ## My AI Usage
 
-This project was developed with assistance from **Google AI Studio (Gemini)**, **Google Antigravity (Gemini)**, and **GitHub Copilot**, with all implementation decisions, business rules, and test results reviewed and verified locally.
+This project was developed with assistance from **Google AI Studio (Gemini)**, **Google Antigravity (Gemini)**, **ChatGPT**, and **GitHub Copilot**, with all implementation decisions, business rules, and test results reviewed and verified locally.
 
 - **Tools Used:**
   - **Google AI Studio (Gemini):** Guided Phases 1–8 architecture, PostgreSQL model design, TDD test suites across accounts/events/bookings, and the React + Tailwind SPA implementation.
   - **Google Antigravity (Gemini):** Local environment & PostgreSQL setup, `pytest` fixture & connection teardown fixes, strict PDF API/auth alignment (`/api/events/search/`, `/api/events/<id>/book/`, `/api/bookings/me/`, JWT protection on event endpoints), live screenshot capture, and test report generation.
+  - **ChatGPT:** Early brainstorming, prompt/architecture refinement, and Q&A during development (shared links recorded in `prompts/session-links.txt`).
   - **GitHub Copilot:** Inline code completion, boilerplate generation for serializers/views/React components, and test case authoring support during development.
 - **How AI Was Used:**
   - **TDD & Verification:** Helped author and expand `pytest` and `Vitest` test cases, catch fixture discovery (`backend/conftest.py`) and test connection pooling issues (`CONN_MAX_AGE = 0`), and verify concurrency/rollback safety against PostgreSQL.
