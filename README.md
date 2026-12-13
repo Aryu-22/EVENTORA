@@ -1,6 +1,8 @@
 # Eventora – Event Ticket Booking System
 
 > **Current Status:** Complete full-stack implementation with JWT-protected Event & Booking APIs, PostgreSQL transactional seat locking, React + Tailwind CSS v4 SPA, **190 passing backend `pytest` tests (96% coverage)**, and **35 passing frontend `Vitest` tests**.
+>
+> **Live Deployment (Vercel Services + Neon Postgres):** https://eventora-five-beryl.vercel.app (Swagger Docs: https://eventora-five-beryl.vercel.app/api/docs/)
 
 ## Project Description
 
