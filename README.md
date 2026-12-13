@@ -282,7 +282,7 @@ This project was developed with assistance from **Google AI Studio (Gemini)**, *
   - **Documentation & Deliverables:** Generated structured API reference tables, verbatim test/coverage reports (`docs/test-report.txt`), and organized deliverable checklists.
 - **Reflection:**
   - AI tools significantly accelerated boilerplate authoring, test expansion, and environment troubleshooting, while running real tests against PostgreSQL (`190` backend tests, `96%` coverage) and `Vitest` (`35` frontend tests) ensured every generated change was verified objectively rather than trusted blindly.
-  - Raw AI session transcripts and share links are stored in [prompts/](prompts/) (`prompts/session-links.txt` and `prompts/2026-12-13-gemini-antigravity-session.jsonl`).
+  - Raw AI session transcripts and share links are stored in [prompts/](prompts/) (`prompts/session-links.txt`, `prompts/2026-12-13-google-ai-studio-session.md`, and `prompts/2026-12-13-gemini-antigravity-session.jsonl`).
 
 ## Git Workflow & Submission
 
