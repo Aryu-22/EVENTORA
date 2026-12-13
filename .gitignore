@@ -37,6 +37,7 @@ node_modules/
 dist/
 build/
 .vite/
+.vercel/
 *.local
 
 # Logs
@@ -55,3 +56,8 @@ yarn-error.log*
 # Operating System files
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
+
+.env*
