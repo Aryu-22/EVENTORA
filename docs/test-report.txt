@@ -1,0 +1,375 @@
+﻿================================================================================
+EVENTORA - FULL TEST SUITE & BUILD REPORT
+Generated: 2026-12-13 15:35:52 +05:30
+================================================================================
+
+### 1. BACKEND TEST SUITE (pytest + coverage)
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\aryan\Downloads\eventora\backend\venv\Scripts\python.exe
+cachedir: .pytest_cache
+django: version: 5.1.7, settings: config.settings.test (from ini)
+rootdir: C:\Users\aryan\Downloads\eventora\backend
+configfile: pytest.ini
+testpaths: tests, apps
+plugins: cov-6.0.0, django-4.10.0
+collecting ... collected 190 items
+
+tests/test_relationships.py::TestModelRelationships::test_one_user_can_have_multiple_bookings_across_events PASSED [  0%]
+tests/test_relationships.py::TestModelRelationships::test_one_event_can_have_multiple_bookings_from_different_users PASSED [  1%]
+tests/test_relationships.py::TestModelRelationships::test_deleting_event_with_existing_bookings_is_protected PASSED [  1%]
+tests/test_relationships.py::TestModelRelationships::test_deleting_event_without_bookings_succeeds PASSED [  2%]
+apps/accounts/tests/test_login.py::TestUserLogin::test_login_url_resolves_by_name PASSED [  2%]
+apps/accounts/tests/test_login.py::TestUserLogin::test_successful_login_returns_access_refresh_and_safe_user_profile PASSED [  3%]
+apps/accounts/tests/test_login.py::TestUserLogin::test_login_accepts_case_insensitive_email PASSED [  3%]
+apps/accounts/tests/test_login.py::TestUserLogin::test_incorrect_password_rejected_with_401 PASSED [  4%]
+apps/accounts/tests/test_login.py::TestUserLogin::test_unknown_email_rejected_with_401 PASSED [  4%]
+apps/accounts/tests/test_login.py::TestUserLogin::test_inactive_user_rejected_with_401 PASSED [  5%]
+apps/accounts/tests/test_login.py::TestCurrentUserProfile::test_me_url_resolves_by_name PASSED [  5%]
+apps/accounts/tests/test_login.py::TestCurrentUserProfile::test_authenticated_user_can_access_own_profile PASSED [  6%]
+apps/accounts/tests/test_login.py::TestCurrentUserProfile::test_unauthenticated_user_receives_401 PASSED [  6%]
+apps/accounts/tests/test_login.py::TestCurrentUserProfile::test_profile_returns_only_authenticated_users_data PASSED [  7%]
+apps/accounts/tests/test_models.py::TestUserModel::test_create_user_with_valid_fields PASSED [  7%]
+apps/accounts/tests/test_models.py::TestUserModel::test_user_primary_key_is_uuid PASSED [  8%]
+apps/accounts/tests/test_models.py::TestUserModel::test_default_role_is_user PASSED [  8%]
+apps/accounts/tests/test_models.py::TestUserModel::test_normal_user_creation_rejects_admin_privilege_escalation PASSED [  9%]
+apps/accounts/tests/test_models.py::TestUserModel::test_trusted_admin_creation_assigns_admin_role PASSED [ 10%]
+apps/accounts/tests/test_models.py::TestUserModel::test_create_superuser_assigns_admin_role_and_superuser_flags PASSED [ 10%]
+apps/accounts/tests/test_models.py::TestUserModel::test_password_is_hashed_and_verifiable PASSED [ 11%]
+apps/accounts/tests/test_models.py::TestUserModel::test_unique_email_constraint_rejects_duplicate_and_case_variants PASSED [ 11%]
+apps/accounts/tests/test_models.py::TestUserModel::test_unique_username_constraint_rejects_duplicates PASSED [ 12%]
+apps/accounts/tests/test_models.py::TestUserModel::test_invalid_role_rejected_by_validation_and_db_constraint PASSED [ 12%]
+apps/accounts/tests/test_permissions.py::TestRolePermissions::test_normal_user_does_not_have_admin_permission PASSED [ 13%]
+apps/accounts/tests/test_permissions.py::TestRolePermissions::test_staff_flag_alone_without_admin_role_does_not_grant_admin_permission PASSED [ 13%]
+apps/accounts/tests/test_permissions.py::TestRolePermissions::test_admin_user_has_admin_permission PASSED [ 14%]
+apps/accounts/tests/test_permissions.py::TestRolePermissions::test_inactive_admin_does_not_have_admin_permission PASSED [ 14%]
+apps/accounts/tests/test_permissions.py::TestRolePermissions::test_unauthenticated_user_denied_by_all_role_permissions_and_protected_endpoints PASSED [ 15%]
+apps/accounts/tests/test_permissions.py::TestRolePermissions::test_client_cannot_escalate_role_through_registration PASSED [ 15%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_successful_registration_creates_user_with_user_role_and_hashed_password PASSED [ 16%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_register_url_resolves_by_name PASSED [ 16%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_duplicate_username_rejected PASSED [ 17%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_duplicate_email_rejected_including_case_insensitive PASSED [ 17%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_invalid_email_rejected PASSED [ 18%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_empty_required_fields_rejected[username] PASSED [ 18%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_empty_required_fields_rejected[email] PASSED [ 19%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_empty_required_fields_rejected[first_name] PASSED [ 20%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_empty_required_fields_rejected[last_name] PASSED [ 20%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_empty_required_fields_rejected[password] PASSED [ 21%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_empty_required_fields_rejected[confirm_password] PASSED [ 21%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_password_mismatch_rejected PASSED [ 22%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_weak_password_rejected_by_django_validators PASSED [ 22%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_client_cannot_assign_admin_role PASSED [ 23%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_client_cannot_assign_is_staff PASSED [ 23%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_client_cannot_assign_is_superuser PASSED [ 24%]
+apps/accounts/tests/test_registration.py::TestUserRegistration::test_client_cannot_supply_is_active PASSED [ 24%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_refresh_and_logout_urls_resolve_by_name PASSED [ 25%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_valid_refresh_token_rotates_and_blacklists_old_token PASSED [ 25%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_expired_refresh_token_rejected PASSED [ 26%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_invalid_refresh_token_rejected PASSED [ 26%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_logout_requires_authentication PASSED [ 27%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_logout_blacklists_refresh_token_and_prevents_reuse PASSED [ 27%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_logout_with_invalid_token_returns_400 PASSED [ 28%]
+apps/accounts/tests/test_tokens.py::TestJWTTokensAndLogout::test_user_cannot_logout_another_users_refresh_token PASSED [ 28%]
+apps/bookings/tests/test_booking_cancel.py::TestBookingCancel::test_owner_can_cancel_confirmed_booking_and_restores_seats_preserving_record PASSED [ 29%]
+apps/bookings/tests/test_booking_cancel.py::TestBookingCancel::test_another_user_and_admin_cannot_cancel_owners_booking PASSED [ 30%]
+apps/bookings/tests/test_booking_cancel.py::TestBookingCancel::test_repeated_cancellation_rejected_and_does_not_restore_seats_twice PASSED [ 30%]
+apps/bookings/tests/test_booking_cancel.py::TestBookingCancel::test_cannot_cancel_after_event_has_started PASSED [ 31%]
+apps/bookings/tests/test_booking_cancel.py::TestBookingCancel::test_nonexistent_booking_cancel_returns_404 PASSED [ 31%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_bookings_url_resolves_by_name PASSED [ 32%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_authenticated_user_successfully_books_tickets_and_deducts_seats PASSED [ 32%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_exact_available_seats_booking_succeeds_and_leaves_zero PASSED [ 33%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_unauthenticated_user_cannot_book PASSED [ 33%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_nonexistent_event_returns_404 PASSED [ 34%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_past_and_already_started_events_cannot_be_booked PASSED [ 34%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[0] PASSED [ 35%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[-2] PASSED [ 35%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[1.5] PASSED [ 36%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[2.0] PASSED [ 36%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[2.5] PASSED [ 37%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[True] PASSED [ 37%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[False] PASSED [ 38%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_invalid_ticket_quantities_rejected_without_side_effects[] PASSED [ 38%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_ticket_quantity_exceeding_availability_rejected_without_side_effects PASSED [ 39%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_client_cannot_override_user_price_total_status_or_booking_date PASSED [ 40%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_historical_price_snapshot_remains_unchanged_after_event_price_update PASSED [ 40%]
+apps/bookings/tests/test_booking_create.py::TestBookingCreate::test_event_book_endpoint_books_tickets_and_enforces_rules PASSED [ 41%]
+apps/bookings/tests/test_booking_list_detail.py::TestBookingListAndDetail::test_user_sees_only_own_bookings_ordered_newest_first_with_event_details PASSED [ 41%]
+apps/bookings/tests/test_booking_list_detail.py::TestBookingListAndDetail::test_status_filtering_and_invalid_status_validation PASSED [ 42%]
+apps/bookings/tests/test_booking_list_detail.py::TestBookingListAndDetail::test_booking_list_ordering_and_pagination PASSED [ 42%]
+apps/bookings/tests/test_booking_list_detail.py::TestBookingListAndDetail::test_owner_can_retrieve_booking_detail PASSED [ 43%]
+apps/bookings/tests/test_booking_list_detail.py::TestBookingListAndDetail::test_another_user_and_admin_receive_404_for_others_booking PASSED [ 43%]
+apps/bookings/tests/test_booking_list_detail.py::TestBookingListAndDetail::test_nonexistent_booking_returns_404 PASSED [ 44%]
+apps/bookings/tests/test_booking_list_detail.py::TestBookingListAndDetail::test_bookings_me_endpoint_requires_auth_and_returns_only_own_bookings PASSED [ 44%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_create_booking_calculates_total_and_defaults_to_confirmed PASSED [ 45%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_booking_primary_key_is_uuid PASSED [ 45%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_booking_preserves_ticket_price_snapshot_if_event_price_changes PASSED [ 46%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_zero_tickets_rejected_by_validation_and_db_constraint PASSED [ 46%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_negative_ticket_price_rejected_by_validation_and_db_constraint PASSED [ 47%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_mismatched_total_price_rejected_by_validation_and_db_constraint PASSED [ 47%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_cancelled_booking_remains_persisted_in_database PASSED [ 48%]
+apps/bookings/tests/test_models.py::TestBookingModel::test_invalid_status_rejected_by_validation_and_db_constraint PASSED [ 48%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_admin_can_add_seats_and_both_counts_increase PASSED [ 49%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_normal_user_cannot_add_seats PASSED [ 50%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_unauthenticated_user_cannot_add_seats PASSED [ 50%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[0] PASSED [ 51%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[-10] PASSED [ 51%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[10.5_0] PASSED [ 52%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[10.0] PASSED [ 52%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[10.5_1] PASSED [ 53%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[True] PASSED [ 53%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[False] PASSED [ 54%]
+apps/events/tests/test_add_seats.py::TestAddSeats::test_invalid_seat_quantities_rejected[] PASSED [ 54%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_events_url_resolves_by_name PASSED [ 55%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_admin_can_create_event_and_initializes_seats_and_created_by PASSED [ 55%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_client_supplied_created_by_and_available_seats_are_ignored PASSED [ 56%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_normal_user_cannot_create_event PASSED [ 56%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_unauthenticated_user_cannot_create_event PASSED [ 57%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_duplicate_event_code_rejected PASSED [ 57%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_case_insensitive_duplicate_event_code_rejected PASSED [ 58%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_invalid_category_rejected PASSED [ 58%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_negative_ticket_price_rejected PASSED [ 59%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_negative_total_seats_rejected PASSED [ 60%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_missing_required_fields_rejected[event_code] PASSED [ 60%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_missing_required_fields_rejected[name] PASSED [ 61%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_missing_required_fields_rejected[venue] PASSED [ 61%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_missing_required_fields_rejected[category] PASSED [ 62%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_missing_required_fields_rejected[event_datetime] PASSED [ 62%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_missing_required_fields_rejected[ticket_price] PASSED [ 63%]
+apps/events/tests/test_event_create.py::TestEventCreate::test_missing_required_fields_rejected[total_seats] PASSED [ 63%]
+apps/events/tests/test_event_delete.py::TestEventDelete::test_admin_can_delete_event_without_booking_history PASSED [ 64%]
+apps/events/tests/test_event_delete.py::TestEventDelete::test_normal_user_cannot_delete_event PASSED [ 64%]
+apps/events/tests/test_event_delete.py::TestEventDelete::test_unauthenticated_user_cannot_delete_event PASSED [ 65%]
+apps/events/tests/test_event_delete.py::TestEventDelete::test_event_with_existing_bookings_cannot_be_deleted_and_history_remains PASSED [ 65%]
+apps/events/tests/test_event_detail.py::TestEventDetail::test_unauthenticated_event_detail_rejected_with_401 PASSED [ 66%]
+apps/events/tests/test_event_detail.py::TestEventDetail::test_valid_event_returned_without_sensitive_admin_data PASSED [ 66%]
+apps/events/tests/test_event_detail.py::TestEventDetail::test_invalid_uuid_returns_404 PASSED [ 67%]
+apps/events/tests/test_event_detail.py::TestEventDetail::test_nonexistent_event_uuid_returns_404 PASSED [ 67%]
+apps/events/tests/test_event_list.py::TestEventList::test_unauthenticated_access_is_rejected_with_401 PASSED [ 68%]
+apps/events/tests/test_event_list.py::TestEventList::test_authenticated_access_returns_only_upcoming_events PASSED [ 68%]
+apps/events/tests/test_event_list.py::TestEventList::test_sorting_by_date_and_price PASSED [ 69%]
+apps/events/tests/test_event_list.py::TestEventList::test_unsupported_ordering_field_falls_back_safely PASSED [ 70%]
+apps/events/tests/test_event_list.py::TestEventList::test_pagination_splits_results_across_pages PASSED [ 70%]
+apps/events/tests/test_event_search_filter.py::TestEventSearch::test_search_by_event_name PASSED [ 71%]
+apps/events/tests/test_event_search_filter.py::TestEventSearch::test_search_by_venue PASSED [ 71%]
+apps/events/tests/test_event_search_filter.py::TestEventSearch::test_search_by_category_keyword PASSED [ 72%]
+apps/events/tests/test_event_search_filter.py::TestEventSearch::test_search_by_description_is_case_insensitive PASSED [ 72%]
+apps/events/tests/test_event_search_filter.py::TestEventSearch::test_empty_search_parameter_returns_all_upcoming_events PASSED [ 73%]
+apps/events/tests/test_event_search_filter.py::TestEventCategoryFilter::test_valid_category_filtering PASSED [ 73%]
+apps/events/tests/test_event_search_filter.py::TestEventCategoryFilter::test_case_insensitive_category_normalization PASSED [ 74%]
+apps/events/tests/test_event_search_filter.py::TestEventCategoryFilter::test_invalid_category_returns_400 PASSED [ 74%]
+apps/events/tests/test_event_search_filter.py::TestEventDateRangeFilter::test_start_date_only_includes_events_on_or_after_start PASSED [ 75%]
+apps/events/tests/test_event_search_filter.py::TestEventDateRangeFilter::test_end_date_only_includes_events_late_on_end_date PASSED [ 75%]
+apps/events/tests/test_event_search_filter.py::TestEventDateRangeFilter::test_both_start_and_end_date_boundaries_are_inclusive PASSED [ 76%]
+apps/events/tests/test_event_search_filter.py::TestEventDateRangeFilter::test_timezone_aware_iso_datetime_filter PASSED [ 76%]
+apps/events/tests/test_event_search_filter.py::TestEventDateRangeFilter::test_invalid_date_rejected_with_400 PASSED [ 77%]
+apps/events/tests/test_event_search_filter.py::TestEventDateRangeFilter::test_start_date_after_end_date_rejected_with_400 PASSED [ 77%]
+apps/events/tests/test_event_search_filter.py::TestEventPriceRangeFilter::test_min_price_only_is_inclusive PASSED [ 78%]
+apps/events/tests/test_event_search_filter.py::TestEventPriceRangeFilter::test_max_price_only_is_inclusive PASSED [ 78%]
+apps/events/tests/test_event_search_filter.py::TestEventPriceRangeFilter::test_both_price_boundaries_exact_match PASSED [ 79%]
+apps/events/tests/test_event_search_filter.py::TestEventPriceRangeFilter::test_negative_prices_rejected PASSED [ 80%]
+apps/events/tests/test_event_search_filter.py::TestEventPriceRangeFilter::test_invalid_decimal_prices_rejected PASSED [ 80%]
+apps/events/tests/test_event_search_filter.py::TestEventPriceRangeFilter::test_min_price_greater_than_max_price_rejected PASSED [ 81%]
+apps/events/tests/test_event_search_filter.py::TestCombinedFiltersAndRegression::test_search_and_category_combined PASSED [ 81%]
+apps/events/tests/test_event_search_filter.py::TestCombinedFiltersAndRegression::test_category_and_date_range_combined PASSED [ 82%]
+apps/events/tests/test_event_search_filter.py::TestCombinedFiltersAndRegression::test_date_range_and_price_range_combined_with_ordering PASSED [ 82%]
+apps/events/tests/test_event_search_filter.py::TestCombinedFiltersAndRegression::test_all_filters_combined PASSED [ 83%]
+apps/events/tests/test_event_search_filter.py::TestCombinedFiltersAndRegression::test_no_matching_results_returns_empty_paginated_response PASSED [ 83%]
+apps/events/tests/test_event_search_filter.py::TestCombinedFiltersAndRegression::test_filtering_applied_before_pagination PASSED [ 84%]
+apps/events/tests/test_event_search_filter.py::TestCombinedFiltersAndRegression::test_events_search_endpoint_requires_auth_and_filters PASSED [ 84%]
+apps/events/tests/test_event_update.py::TestEventUpdate::test_admin_can_full_update_event_with_put PASSED [ 85%]
+apps/events/tests/test_event_update.py::TestEventUpdate::test_patch_preserves_unspecified_fields PASSED [ 85%]
+apps/events/tests/test_event_update.py::TestEventUpdate::test_normal_user_cannot_update_event PASSED [ 86%]
+apps/events/tests/test_event_update.py::TestEventUpdate::test_duplicate_event_code_on_update_rejected PASSED [ 86%]
+apps/events/tests/test_event_update.py::TestEventUpdate::test_available_seats_cannot_exceed_total_seats PASSED [ 87%]
+apps/events/tests/test_event_update.py::TestEventUpdate::test_total_seats_cannot_fall_below_confirmed_reservations PASSED [ 87%]
+apps/events/tests/test_models.py::TestEventModel::test_create_event_with_valid_fields PASSED [ 88%]
+apps/events/tests/test_models.py::TestEventModel::test_event_primary_key_is_uuid PASSED [ 88%]
+apps/events/tests/test_models.py::TestEventModel::test_all_supported_categories_are_accepted PASSED [ 89%]
+apps/events/tests/test_models.py::TestEventModel::test_duplicate_event_code_rejected_including_case_insensitive PASSED [ 90%]
+apps/events/tests/test_models.py::TestEventModel::test_empty_event_name_is_rejected PASSED [ 90%]
+apps/events/tests/test_models.py::TestEventModel::test_valid_zero_and_positive_ticket_prices PASSED [ 91%]
+apps/events/tests/test_models.py::TestEventModel::test_negative_ticket_price_rejected_by_validation_and_db PASSED [ 91%]
+apps/events/tests/test_models.py::TestEventModel::test_valid_seat_counts_and_available_exceeding_total_rejected PASSED [ 92%]
+apps/events/tests/test_models.py::TestEventModel::test_event_datetime_requires_timezone_aware_value PASSED [ 92%]
+apps/events/tests/test_models.py::TestEventModel::test_created_by_relationship PASSED [ 93%]
+apps/bookings/tests/test_booking_concurrency.py::TestBookingTransactionsAndConcurrency::test_booking_creation_rolls_back_completely_on_failure PASSED [ 93%]
+apps/bookings/tests/test_booking_concurrency.py::TestBookingTransactionsAndConcurrency::test_booking_cancellation_rolls_back_completely_on_failure PASSED [ 94%]
+apps/bookings/tests/test_booking_concurrency.py::TestBookingTransactionsAndConcurrency::test_cancellation_never_allows_available_seats_to_exceed_total_seats PASSED [ 94%]
+apps/bookings/tests/test_booking_concurrency.py::TestBookingTransactionsAndConcurrency::test_concurrent_bookings_on_last_seats_never_oversell PASSED [ 95%]
+apps/bookings/tests/test_booking_concurrency.py::TestBookingTransactionsAndConcurrency::test_concurrent_cancellations_restore_seats_only_once PASSED [ 95%]
+tests/test_config.py::test_timezone_is_asia_kolkata PASSED               [ 96%]
+tests/test_config.py::test_required_local_apps_are_registered PASSED     [ 96%]
+tests/test_config.py::test_jwt_authentication_is_default PASSED          [ 97%]
+tests/test_config.py::test_database_engine_matches_environment_mode PASSED [ 97%]
+tests/test_config.py::test_openapi_schema_configuration PASSED           [ 98%]
+tests/test_config.py::test_custom_user_model_is_configured PASSED        [ 98%]
+tests/test_config.py::test_jwt_lifetime_and_rotation_settings PASSED     [ 99%]
+tests/test_config.py::test_root_and_health_endpoints_return_ok PASSED    [100%]
+
+---------- coverage: platform win32, python 3.12.10-final-0 ----------
+Name                                              Stmts   Miss  Cover   Missing
+-------------------------------------------------------------------------------
+apps\__init__.py                                      0      0   100%
+apps\accounts\__init__.py                             0      0   100%
+apps\accounts\admin.py                               12      0   100%
+apps\accounts\apps.py                                 5      0   100%
+apps\accounts\migrations\0001_initial.py             11      0   100%
+apps\accounts\migrations\__init__.py                  0      0   100%
+apps\accounts\models.py                              72      7    90%   25, 27, 72, 74, 76, 143, 146
+apps\accounts\permissions.py                         12      0   100%
+apps\accounts\serializers.py                         81      3    96%   59, 77, 83
+apps\accounts\services.py                            37      2    95%   94-95
+apps\accounts\tests\__init__.py                       0      0   100%
+apps\accounts\tests\test_login.py                    66      0   100%
+apps\accounts\tests\test_models.py                   73      0   100%
+apps\accounts\tests\test_permissions.py              42      0   100%
+apps\accounts\tests\test_registration.py             78      0   100%
+apps\accounts\tests\test_tokens.py                   64      0   100%
+apps\accounts\urls.py                                 4      0   100%
+apps\accounts\views.py                               43      0   100%
+apps\bookings\__init__.py                             0      0   100%
+apps\bookings\admin.py                                9      0   100%
+apps\bookings\apps.py                                 5      0   100%
+apps\bookings\migrations\0001_initial.py             12      0   100%
+apps\bookings\migrations\__init__.py                  0      0   100%
+apps\bookings\models.py                              57      4    93%   136, 145, 154, 164
+apps\bookings\serializers.py                         50      1    98%   103
+apps\bookings\services.py                            77      6    92%   68, 110, 112, 148, 174, 176
+apps\bookings\tests\__init__.py                       0      0   100%
+apps\bookings\tests\test_booking_cancel.py           69      0   100%
+apps\bookings\tests\test_booking_concurrency.py      92      2    98%   136, 184
+apps\bookings\tests\test_booking_create.py          119      0   100%
+apps\bookings\tests\test_booking_list_detail.py      91      0   100%
+apps\bookings\tests\test_models.py                   80      0   100%
+apps\bookings\urls.py                                 4      0   100%
+apps\bookings\views.py                               58      2    97%   78-79
+apps\events\__init__.py                               0      0   100%
+apps\events\admin.py                                  9      0   100%
+apps\events\apps.py                                   5      0   100%
+apps\events\filters.py                               43      2    95%   43, 46
+apps\events\migrations\0001_initial.py               12      0   100%
+apps\events\migrations\__init__.py                    0      0   100%
+apps\events\models.py                                59      3    95%   124, 134, 160
+apps\events\serializers.py                          151     10    93%   15, 45, 57, 66, 141, 151, 157, 182, 195, 201
+apps\events\services.py                              91     20    78%   86-89, 107-108, 139-152, 161-164, 181-182, 198-199
+apps\events\tests\__init__.py                         0      0   100%
+apps\events\tests\test_add_seats.py                  48      0   100%
+apps\events\tests\test_event_create.py               84      0   100%
+apps\events\tests\test_event_delete.py               43      0   100%
+apps\events\tests\test_event_detail.py               45      0   100%
+apps\events\tests\test_event_list.py                 73      0   100%
+apps\events\tests\test_event_search_filter.py       183      0   100%
+apps\events\tests\test_event_update.py               73      0   100%
+apps\events\tests\test_models.py                     89      0   100%
+apps\events\urls.py                                   5      0   100%
+apps\events\views.py                                 78      2    97%   134-135
+config\__init__.py                                    0      0   100%
+config\asgi.py                                        4      4     0%   3-9
+config\settings\__init__.py                           0      0   100%
+config\settings\base.py                              56      4    93%   27, 35, 43, 212
+config\settings\development.py                        7      7     0%   7-30
+config\settings\production.py                        20     20     0%   8-63
+config\settings\test.py                              11      1    91%   28
+config\urls.py                                        7      0   100%
+config\wsgi.py                                        4      4     0%   3-9
+-------------------------------------------------------------------------------
+TOTAL                                              2523    104    96%
+
+
+============================ 190 passed in 16.21s =============================
+
+### 2. FRONTEND TEST SUITE (Vitest)
+
+
+> eventora-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/aryan/Downloads/eventora/frontend
+
+ ✓ src/tests/tokenRefresh.test.js (5 tests) 129ms
+ ✓ src/tests/myBookings.test.jsx (5 tests) 2978ms
+   ✓ My Bookings History, Details Modal, Filtering, and Cancellation > displays bookings with metadata and shows Cancel Booking only for CONFIRMED upcoming events  1706ms
+   ✓ My Bookings History, Details Modal, Filtering, and Cancellation > opens Booking Details modal via GET /api/bookings/:id/  390ms
+   ✓ My Bookings History, Details Modal, Filtering, and Cancellation > cancels an eligible booking through confirmation dialog and refreshes the list  381ms
+ ✓ src/tests/booking.test.jsx (5 tests) 4436ms
+   ✓ Ticket Selection, Booking Confirmation, and Edge Cases > validates ticket quantity strictly (rejects 0, negative, decimal, and exceeding seats)  2540ms
+   ✓ Ticket Selection, Booking Confirmation, and Edge Cases > redirects unauthenticated guest to /login and preserves destination and ticket count on return  864ms
+   ✓ Ticket Selection, Booking Confirmation, and Edge Cases > completes booking via confirmation modal, shows backend receipt, prevents duplicate submits, and refreshes seats  457ms
+   ✓ Ticket Selection, Booking Confirmation, and Edge Cases > disables booking for sold-out events and past/started events  330ms
+ ✓ src/tests/events.test.jsx (5 tests) 5669ms
+   ✓ Homepage, Event Explorer, Filtering, Pagination, and Event Details > shows sign-in prompt to guests on Homepage and protects /events and /events/:id  2135ms
+   ✓ Homepage, Event Explorer, Filtering, Pagination, and Event Details > renders all upcoming events returned by API on Homepage without truncation and routes hero search  1098ms
+   ✓ Homepage, Event Explorer, Filtering, Pagination, and Event Details > displays event cards with key metadata, supports search, category, ordering, pagination, and clearing filters  1571ms
+   ✓ Homepage, Event Explorer, Filtering, Pagination, and Event Details > loads EventDetailPage cleanly and handles invalid UUID or 404 gracefully  545ms
+ ✓ src/tests/admin.test.jsx (5 tests) 8139ms
+   ✓ Admin Dashboard, Event CRUD, Add Seats, and Conflict-Safe Delete > renders Admin Dashboard overview metrics derived from real GET /api/events/ data  1160ms
+   ✓ Admin Dashboard, Event CRUD, Add Seats, and Conflict-Safe Delete > validates and creates a new event without submitting created_by or available_seats  3289ms
+   ✓ Admin Dashboard, Event CRUD, Add Seats, and Conflict-Safe Delete > prefills Edit Event form, submits PATCH updates, and surfaces duplicate event_code errors  1784ms
+   ✓ Admin Dashboard, Event CRUD, Add Seats, and Conflict-Safe Delete > strictly validates Add Seats input (rejects 0, negative, decimal, non-integer) and calls POST /add-seats/  1567ms
+   ✓ Admin Dashboard, Event CRUD, Add Seats, and Conflict-Safe Delete > handles HTTP 409 Conflict gracefully when deleting an event with bookings, and deletes cleanly on 204  321ms
+ ✓ src/tests/auth.test.jsx (10 tests) 10216ms
+   ✓ Authentication, Session Persistence, and Route Guards > validates registration fields and blocks mismatched passwords before calling API  2906ms
+   ✓ Authentication, Session Persistence, and Route Guards > submits registration without admin role fields and redirects to /login  1809ms
+   ✓ Authentication, Session Persistence, and Route Guards > displays backend validation errors on registration failure  1555ms
+   ✓ Authentication, Session Persistence, and Route Guards > validates login form, logs in standard user, stores JWT tokens, and redirects to homepage  1057ms
+   ✓ Authentication, Session Persistence, and Route Guards > redirects ADMIN user to /admin on direct login  725ms
+   ✓ Authentication, Session Persistence, and Route Guards > shows authentication error message when login fails  718ms
+   ✓ Authentication, Session Persistence, and Route Guards > restores authenticated session on startup when refresh token is present  371ms
+   ✓ Authentication, Session Persistence, and Route Guards > protects /my-bookings for guests and preserves destination after login  777ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  15:36:16
+   Duration  18.98s (transform 2.71s, setup 16.54s, collect 13.94s, tests 31.57s, environment 13.51s, prepare 1.98s)
+
+
+### 3. FRONTEND PRODUCTION BUILD (Vite)
+
+
+> eventora-frontend@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1729 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 1.32 kB │ gzip:  0.62 kB
+dist/assets/cat-concert-SnIFaPrw.jpg          722.59 kB
+dist/assets/cat-theatre-CMqvDvar.jpg          861.33 kB
+dist/assets/cat-other-De9cDpAk.jpg            900.50 kB
+dist/assets/cat-conference-CNFndRDO.jpg       936.37 kB
+dist/assets/cat-sports-pbIFdyEo.jpg           945.71 kB
+dist/assets/hero-concert-stage-ByVcJV1w.jpg   955.43 kB
+dist/assets/index-Cgud3SS2.css                 48.55 kB │ gzip:  8.99 kB
+dist/assets/bookingService-uTLRFmsj.js          0.60 kB │ gzip:  0.35 kB
+dist/assets/errorUtils-CBgdOWbR.js              0.96 kB │ gzip:  0.45 kB
+dist/assets/eventService-FPJhH5GS.js            0.96 kB │ gzip:  0.45 kB
+dist/assets/NotFoundPage-YST2Fj_d.js            1.06 kB │ gzip:  0.53 kB
+dist/assets/FormInput-BxdWoZmN.js               1.09 kB │ gzip:  0.55 kB
+dist/assets/ConfirmationDialog-De78f1LD.js      1.39 kB │ gzip:  0.64 kB
+dist/assets/AdminCreateEventPage-CVcJCTA8.js    1.53 kB │ gzip:  0.84 kB
+dist/assets/SearchBar-B85Gv3nX.js               1.59 kB │ gzip:  0.81 kB
+dist/assets/Pagination-Cg9-K9mO.js              1.65 kB │ gzip:  0.71 kB
+dist/assets/Modal-DOiLZB5P.js                   1.68 kB │ gzip:  0.87 kB
+dist/assets/ErrorState-QwM5Nz79.js              2.05 kB │ gzip:  0.67 kB
+dist/assets/AdminEditEventPage-B_QpRbnt.js      2.79 kB │ gzip:  1.35 kB
+dist/assets/AdminLayout-B5a50e30.js             3.65 kB │ gzip:  1.25 kB
+dist/assets/LoginPage-E27YpRW_.js               4.87 kB │ gzip:  2.06 kB
+dist/assets/EventGrid-DcvLm5Nd.js               5.15 kB │ gzip:  1.86 kB
+dist/assets/EventDetailPage-DpO4t6Rz.js         5.51 kB │ gzip:  1.87 kB
+dist/assets/EventForm-DHSDURqO.js               5.83 kB │ gzip:  2.17 kB
+dist/assets/RegisterPage-BbGZS4sR.js            5.85 kB │ gzip:  2.21 kB
+dist/assets/AdminDashboardPage-DT3kLUZ_.js      6.16 kB │ gzip:  1.94 kB
+dist/assets/EventsPage-DzpHlIgV.js              9.84 kB │ gzip:  3.07 kB
+dist/assets/HomePage-WQf3V3qN.js               11.81 kB │ gzip:  3.79 kB
+dist/assets/TicketBookingPanel-BJFUeri9.js     12.27 kB │ gzip:  3.73 kB
+dist/assets/MyBookingsPage-BG34qg1B.js         16.67 kB │ gzip:  4.41 kB
+dist/assets/AdminEventsPage-Bl5kV6JB.js        17.05 kB │ gzip:  4.46 kB
+dist/assets/index-CCjJ8evF.js                  22.71 kB │ gzip:  7.44 kB
+dist/assets/ui-vendor-BKdTKh6H.js              30.71 kB │ gzip:  8.76 kB
+dist/assets/http-vendor-mTMjVKRY.js            60.08 kB │ gzip: 22.57 kB
+dist/assets/react-vendor-WtVLylZF.js          263.71 kB │ gzip: 83.72 kB
+✓ built in 3.75s
+
