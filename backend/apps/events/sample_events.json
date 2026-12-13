@@ -1,0 +1,62 @@
+[
+  {
+    "event_code": "EVT2026-10",
+    "name": "SynthWave & Indie Live 2026",
+    "category": "CONCERT",
+    "venue": "Phoenix Marketcity Courtyard, Bengaluru",
+    "event_datetime": "2026-12-20T19:30:00+05:30",
+    "ticket_price": "1499.00",
+    "total_seats": 600,
+    "description": "An open-air evening of synth-pop, indie rock, and live electronic sets featuring three independent headliners and a curated street-food lineup. Doors open at 6:00 PM for entry and merch browsing, with live music running from 7:30 PM until 11:00 PM. Paid valet parking and step-free entry are available near the courtyard gate."
+  },
+  {
+    "event_code": "EVT2026-11",
+    "name": "Cloud & Distributed Systems Summit",
+    "category": "CONFERENCE",
+    "venue": "HICC Novotel, Hyderabad",
+    "event_datetime": "2027-01-09T09:30:00+05:30",
+    "ticket_price": "2999.00",
+    "total_seats": 350,
+    "description": "A full-day technical conference focused on high-throughput APIs, event-driven architectures, database scaling, and production observability. Includes morning keynote talks, afternoon breakout tracks, and an open networking lounge with lunch and coffee service included. Check-in opens at 8:30 AM with a valid government ID or digital pass."
+  },
+  {
+    "event_code": "EVT2026-12",
+    "name": "Deccan Premier Futsal Cup",
+    "category": "SPORTS",
+    "venue": "Sardar Vallabhbhai Patel Indoor Stadium, Mumbai",
+    "event_datetime": "2027-01-16T17:00:00+05:30",
+    "ticket_price": "699.00",
+    "total_seats": 1200,
+    "description": "Catch fast-paced 5-a-side futsal knockout matches and exhibition showdowns between regional club teams under indoor stadium floodlights. Gates open at 4:00 PM with pre-match skills challenges, halftime fan giveaways, and stadium concession stands. Outside food and large backpacks are not permitted inside the arena."
+  },
+  {
+    "event_code": "EVT2026-13",
+    "name": "Shadows of the Courtyard",
+    "category": "THEATRE",
+    "venue": "Kamani Auditorium, New Delhi",
+    "event_datetime": "2027-01-23T18:30:00+05:30",
+    "ticket_price": "850.00",
+    "total_seats": 400,
+    "description": "A contemporary Hindi-English drama exploring memory, family legacy, and shifting loyalties inside an old haveli over a single monsoon weekend. The two-hour production features a 10-minute intermission and live acoustic score; latecomers will be seated during natural scene breaks. Metro connectivity and limited on-site parking are available at the venue."
+  },
+  {
+    "event_code": "EVT2026-14",
+    "name": "Midnight Frame: Analog Film & Zine Night",
+    "category": "OTHER",
+    "venue": "The Hive at Turner Road, Mumbai",
+    "event_datetime": "2027-01-30T18:00:00+05:30",
+    "ticket_price": "499.00",
+    "total_seats": 120,
+    "description": "An intimate community gathering celebrating 35mm street photography projections, independent print zines, and a live photo-walk debrief with local creators. Attendees can browse indie print tables starting at 6:00 PM, followed by screenings and an open Q&A at 7:15 PM. Seating is unreserved within general admission on a first-come basis."
+  },
+  {
+    "event_code": "EVT2026-15",
+    "name": "Monsoon Acoustic & Spoken Word Session",
+    "category": "CONCERT",
+    "venue": "Amphitheatre Lawn, Pune",
+    "event_datetime": "2027-02-06T18:00:00+05:30",
+    "ticket_price": "599.00",
+    "total_seats": 250,
+    "description": "A relaxed evening pairing fingerstyle acoustic guitar sets with original poetry and storytelling from emerging independent performers. Entry begins at 5:30 PM with warm beverages and acoustic seating arranged across tiered lawn steps. Carry a light shawl for cooler evening breezes and arrive 20 minutes early for preferred seating."
+  }
+]
